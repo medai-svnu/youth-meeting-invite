@@ -241,3 +241,14 @@ button:focus-visible, a:focus-visible { outline-color: var(--lime); }
 .made-by { color: rgba(205,191,169,.58); }
 @media (max-width: 900px) { .entry-shell { grid-template-columns: 1fr; }.entry-shell .entry-card { grid-column: 1; }.entry-icon-panel { grid-column: 1; width: min(44vw, 220px); margin: 0 auto 4px; }.invite-hero { grid-template-columns: 1fr 210px; }.hero-text { grid-column: 1 / -1; }.hero-icon { grid-column: 1; grid-row: 2; }.personal-note { grid-column: 2; grid-row: 2; } }
 @media (max-width: 600px) { .entry-shell { padding: 18px 18px 25px; }.entry-card { text-align: center; }.entry-name-ritual { min-height: 194px; place-items: center; }.entry-card h1 { font-size: clamp(55px, 17vw, 76px); }.entry-icon-panel { width: min(52vw, 205px); }.invite-hero { grid-template-columns: 1fr; margin-top: 32px; }.hero-text, .hero-icon, .personal-note { grid-column: auto; grid-row: auto; }.hero-icon { width: min(55vw, 230px); margin-inline: auto; }.personal-note { min-height: 220px; }.invite-female .male-sessions li:nth-child(odd), .invite-female .male-sessions li:nth-child(even) { transform: none; } }
+
+/* Simplified layout */
+.entry-shell { grid-template-rows: auto 1fr; }
+.entry-name-ritual { min-height: 0; margin-bottom: 8px; }
+.entry-kicker { font-size: 18px; margin: 0 0 6px; }
+.entry-verse { margin: 12px 0 14px; padding: 0 14px 0 0; border-right: 2px solid var(--lime); color: var(--mist); font: 400 17px/1.9 "Amiri", serif; max-width: 520px; }
+.entry-verse small { display: block; color: var(--lime); font: 600 12px "Cairo", sans-serif; margin-top: 2px; }
+.scripture-only { margin-top: 28px; }
+.invite-hero { min-height: 0; margin: 28px auto 32px; }
+.action-section { min-height: 0; }
+.hero-icon { max-width: 250px; margin-inline: auto; }
