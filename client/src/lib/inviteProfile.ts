@@ -6,6 +6,7 @@ export type InviteGender = "female" | "male" | "neutral";
 
 type InvitationCopy = {
   personalInvitation: string;
+  hook: string;
   ready: string;
   openStamp: string;
   openingHeadline: (name: string) => string;
@@ -52,6 +53,7 @@ const makeCopy = (gender: InviteGender): InvitationCopy => {
   const address = neutral ? "مدعو/ة" : female ? "مدعوة" : "مدعو";
   return {
     personalInvitation: `دعوة ${address} إلى ثيؤطوكوس`,
+    hook: "مكانك معانا يوم الأربعاء",
     ready: "الأربعاء ٢ ديسمبر ٢٠٢٦ · الساعة ٧ مساءً",
     openStamp: female ? "افتحي الدعوة" : "افتح الدعوة",
     openingHeadline: (name) => `دعوة ${name} إلى ثيؤطوكوس`,
