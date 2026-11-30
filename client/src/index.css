@@ -150,3 +150,94 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--lime); outline-
 .made-by { position: relative; z-index: 2; margin: 16px auto 0; color: rgba(201,208,235,.62); font: 800 10px "Alexandria", sans-serif; letter-spacing: .12em; text-align: center; text-transform: lowercase; }
 .entry-countdown { margin-top: 17px; }
 .theotokos-accent { color: var(--orange); }
+
+/* Preview redesign — Theotokos / stone chapel edition. This block is intentionally preview-only. */
+:root {
+  --ink: #101416;
+  --deep: #182326;
+  --paper: #f5ead6;
+  --mist: #cdbfa9;
+  --muted: #948d80;
+  --blue: #7ec7bd;
+  --lime: #d7b46a;
+  --purple: #9e8aaf;
+  --pink: #c47b91;
+  --orange: #d7b46a;
+  --line: rgba(215,180,106,.24);
+  --ease: cubic-bezier(.23,1,.32,1);
+}
+html, body { background: #101416; }
+body { font-family: "Cairo", sans-serif; background: radial-gradient(circle at 50% -10%, #293b3a 0, #101416 46%, #0b0e0f 100%); }
+button:focus-visible, a:focus-visible { outline-color: var(--lime); }
+.loading-screen { background: radial-gradient(circle at 50% 38%, #304c48, transparent 28%), #101416; font-family: "Cairo", sans-serif; }
+.loading-screen p { color: var(--lime); letter-spacing: .02em; }
+.loading-screen strong { color: var(--blue); letter-spacing: 0; }
+.loading-orbit i { border-color: rgba(215,180,106,.6); }
+.loading-orbit i:nth-child(2) { border-color: rgba(126,199,189,.6); }
+.loading-track { border-color: rgba(215,180,106,.36); }
+.loading-track i { background: linear-gradient(90deg, var(--blue), var(--lime)); box-shadow: 0 0 16px rgba(126,199,189,.5); }
+.entry-shell { grid-template-columns: minmax(0, 1fr) minmax(220px, 330px); grid-template-rows: auto 1fr auto; column-gap: clamp(22px, 6vw, 100px); padding: 28px clamp(20px, 7vw, 110px) 30px; background: #101416; }
+.entry-shell .site-header, .entry-shell .made-by { grid-column: 1 / -1; }
+.entry-art { background: radial-gradient(circle at 77% 27%, rgba(126,199,189,.17), transparent 25%), radial-gradient(circle at 16% 88%, rgba(215,180,106,.12), transparent 28%), linear-gradient(125deg, #101416 10%, #1a2929 58%, #101516); }
+.entry-female .entry-art { background: radial-gradient(circle at 77% 27%, rgba(196,123,145,.2), transparent 25%), radial-gradient(circle at 16% 88%, rgba(215,180,106,.13), transparent 28%), linear-gradient(125deg, #171216 10%, #30202a 58%, #131114); }
+.entry-art::before { width: 700px; height: 700px; top: -400px; right: -160px; border-color: rgba(215,180,106,.21); }
+.entry-art::after { border-color: rgba(126,199,189,.18); }
+.entry-overlay { background: linear-gradient(90deg, rgba(16,20,22,.18), transparent 55%, rgba(16,20,22,.18)); }
+.site-header { max-width: 1180px; width: 100%; margin: 0 auto; }
+.brand-lockup { font-family: "Amiri", serif; font-size: 18px; }
+.brand-logo { width: 46px; height: 46px; border-color: rgba(215,180,106,.7); background: #203331; box-shadow: 0 0 0 4px rgba(215,180,106,.08); }
+.header-day, .back-link { border-color: rgba(215,180,106,.28); color: var(--mist); background: rgba(24,35,36,.72); }
+.entry-card { width: min(100%, 700px); padding: 20px 0 26px; text-align: right; }
+.entry-card h1 { font-family: "Amiri", serif; font-size: clamp(58px, 9vw, 106px); letter-spacing: -.04em; color: var(--paper); text-shadow: 0 8px 28px rgba(0,0,0,.28); }
+.entry-name-ritual { min-height: 240px; place-items: start; align-content: center; }
+.entry-kicker, .invite-eyebrow, .section-kicker { color: var(--lime); font-family: "Cairo", sans-serif; letter-spacing: .02em; }
+.secret-date { color: var(--lime); font-family: "Amiri", serif; font-size: clamp(22px, 3vw, 31px); letter-spacing: 0; }
+.secret-date small { color: var(--blue); font-family: "Cairo", sans-serif; letter-spacing: .15em; }
+.entry-orbit { left: 48%; width: 300px; height: 300px; opacity: .54; }
+.entry-orbit::before { border-color: rgba(215,180,106,.55); }
+.entry-orbit i { border-color: rgba(126,199,189,.48); }
+.entry-orbit i:nth-child(2) { border-color: rgba(196,123,145,.44); }
+.entry-copy { max-width: 570px; margin: 4px 0 14px; color: var(--mist); font-size: 15px; line-height: 2.1; }
+.coming-question, .hero-question { font-family: "Amiri", serif; color: var(--paper); font-size: 24px; }
+.coming-question small { color: var(--blue); font-family: "Cairo", sans-serif; }
+.entry-countdown { border-color: rgba(215,180,106,.36); border-radius: 12px; background: rgba(22,32,32,.72); box-shadow: 0 18px 42px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.07); }
+.entry-countdown p { color: var(--mist); }
+.entry-countdown span { border-top-color: rgba(215,180,106,.24); }
+.entry-countdown b { color: var(--lime); font-family: "Amiri", serif; font-size: clamp(25px, 3vw, 36px); text-shadow: none; }
+.entry-countdown small { color: var(--muted); font-family: "Cairo", sans-serif; }
+.open-invite { width: 142px; height: 142px; border-color: rgba(215,180,106,.9); background: radial-gradient(circle at 34% 29%, #fff8e7 0 3%, transparent 4%), linear-gradient(145deg, #d8ba77, #a98b56 65%, #7f6945); box-shadow: 0 0 0 7px rgba(215,180,106,.1), 0 20px 45px rgba(0,0,0,.26); color: #182424; }
+.open-invite::before { border-color: rgba(126,199,189,.5); }
+.open-invite::after { border-color: rgba(215,180,106,.42); }
+.open-invite b { color: #30413d; }
+.entry-icon-panel { position: relative; align-self: center; width: min(100%, 310px); margin: 0 auto; padding: 12px 12px 18px; border: 1px solid rgba(215,180,106,.42); border-radius: 160px 160px 16px 16px; background: #202b2b; box-shadow: 0 28px 70px rgba(0,0,0,.34), inset 0 0 0 7px rgba(215,180,106,.06); transform: rotate(2deg); }
+.entry-icon-panel img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 145px 145px 10px 10px; filter: saturate(.82) contrast(1.03); }
+.entry-icon-panel figcaption, .hero-icon figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 7px 0; color: var(--mist); }
+.entry-icon-panel figcaption span, .hero-icon figcaption span { color: var(--lime); font: 700 16px "Amiri", serif; }
+.entry-icon-panel figcaption b, .hero-icon figcaption small { color: var(--muted); font-size: 10px; font-weight: 600; }
+.invite-page { padding: 26px clamp(20px, 7vw, 110px) 38px; color: var(--paper); background: radial-gradient(circle at 86% 7%, rgba(126,199,189,.15), transparent 24%), radial-gradient(circle at 9% 82%, rgba(215,180,106,.1), transparent 29%), linear-gradient(125deg, #101416, #182827 52%, #101416); }
+.invite-female { background: radial-gradient(circle at 86% 7%, rgba(196,123,145,.17), transparent 24%), radial-gradient(circle at 9% 82%, rgba(215,180,106,.1), transparent 29%), linear-gradient(125deg, #171216, #30202a 52%, #131114); }
+.invite-nav { max-width: 1180px; }
+.invite-hero { grid-template-columns: minmax(0, 1fr) minmax(190px, 280px) minmax(240px, .72fr); max-width: 1180px; min-height: 69vh; gap: clamp(20px, 4vw, 68px); margin-top: 48px; }
+.hero-text h1 { font-family: "Amiri", serif; font-size: clamp(42px, 5vw, 76px); letter-spacing: -.04em; }
+.hero-date-stack strong { color: var(--lime); font-family: "Amiri", serif; }
+.hero-date-stack span { color: var(--blue); }
+.hero-text > p:last-of-type { color: var(--mist); }
+.hero-question { font-size: 20px !important; }
+.hero-question b { color: var(--lime); }
+.hero-icon { align-self: center; width: min(100%, 270px); margin: 0; padding: 10px 10px 15px; border: 1px solid rgba(215,180,106,.45); border-radius: 140px 140px 13px 13px; background: #202b2b; box-shadow: 0 28px 65px rgba(0,0,0,.3); transform: rotate(-2deg); }
+.hero-icon img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 125px 125px 8px 8px; filter: saturate(.82); }
+.personal-note { min-height: 290px; border-color: rgba(126,199,189,.36); border-radius: 12px 58px 12px 58px; background: rgba(30,44,43,.76); box-shadow: inset 0 1px rgba(255,255,255,.07), 0 24px 52px rgba(0,0,0,.28); }
+.personal-note span { color: var(--lime); }.personal-note strong { font-family: "Amiri", serif; font-size: 23px; }.personal-note small { color: var(--blue); }
+.why-section h2, .reaction-section h2, .program-head h2, .action-section h2, .scripture-section h2 { font-family: "Amiri", serif; }
+.vibe-card, .program-section, .reaction-section, .action-section, .scripture-card, .scripture-section, .generator-form, .generator-results { background: rgba(24,36,36,.82); border-color: rgba(215,180,106,.23); box-shadow: inset 0 1px rgba(255,255,255,.06), 0 22px 52px rgba(0,0,0,.24); }
+.vibe-card { border-radius: 8px 25px 8px 25px; }.vibe-card:hover { border-color: var(--lime); box-shadow: 0 15px 35px rgba(215,180,106,.13); }.vibe-card h3 { font-family: "Amiri", serif; font-size: 17px; }
+.program-section { border-radius: 10px 38px 10px 38px; background: linear-gradient(135deg, rgba(31,48,47,.93), rgba(20,30,31,.93)); }
+.male-sessions::before { background: linear-gradient(var(--blue), var(--lime), var(--pink)); box-shadow: none; }.male-sessions h3 { font-family: "Amiri", serif; font-size: 19px; }.male-sessions li > span { border-color: var(--lime); background: var(--deep); box-shadow: 0 0 0 5px rgba(215,180,106,.08); }
+.invite-female .vibe-card, .invite-female .program-section { border-radius: 25px 8px 25px 8px; }.invite-female .male-sessions li:nth-child(odd) { transform: translateX(-18px) rotate(-.6deg); }.invite-female .male-sessions li:nth-child(even) { transform: translateX(18px) rotate(.6deg); }
+.reaction-section { border-radius: 38px 10px 38px 10px; }.reaction-row button { border-color: rgba(215,180,106,.24); background: rgba(10,16,16,.45); }.reaction-row button.is-selected { border-color: var(--lime); background: rgba(215,180,106,.12); box-shadow: 0 0 25px rgba(215,180,106,.16); }
+.action-section { border-radius: 54px 12px 54px 12px; background: linear-gradient(135deg, rgba(33,56,54,.93), rgba(30,30,42,.92)); }.calendar-action { color: #172422; background: linear-gradient(120deg, #e3c984, #9fd4c7); box-shadow: 0 12px 27px rgba(215,180,106,.18); }.share-action { border-color: rgba(126,199,189,.4); }
+.scripture-card, .scripture-section { border-color: rgba(126,199,189,.28); background: linear-gradient(135deg, rgba(26,43,42,.9), rgba(27,29,40,.86)); }.scripture-grid blockquote { border-color: rgba(215,180,106,.24); background: rgba(10,16,16,.25); font-family: "Amiri", serif; font-size: 16px; }.scripture-grid small { color: var(--lime); }
+.sarhne-section { border-color: rgba(196,123,145,.48); background: linear-gradient(120deg, rgba(53,29,40,.94), rgba(25,40,40,.94)); }.sarhne-action { color: #301b25; background: linear-gradient(120deg, #f0c3cf, #d596ab); }.sarhne-section h2 { font-family: "Amiri", serif; }
+.made-by { color: rgba(205,191,169,.58); }
+@media (max-width: 900px) { .entry-shell { grid-template-columns: 1fr; }.entry-shell .entry-card { grid-column: 1; }.entry-icon-panel { grid-column: 1; width: min(44vw, 220px); margin: 0 auto 4px; }.invite-hero { grid-template-columns: 1fr 210px; }.hero-text { grid-column: 1 / -1; }.hero-icon { grid-column: 1; grid-row: 2; }.personal-note { grid-column: 2; grid-row: 2; } }
+@media (max-width: 600px) { .entry-shell { padding: 18px 18px 25px; }.entry-card { text-align: center; }.entry-name-ritual { min-height: 194px; place-items: center; }.entry-card h1 { font-size: clamp(55px, 17vw, 76px); }.entry-icon-panel { width: min(52vw, 205px); }.invite-hero { grid-template-columns: 1fr; margin-top: 32px; }.hero-text, .hero-icon, .personal-note { grid-column: auto; grid-row: auto; }.hero-icon { width: min(55vw, 230px); margin-inline: auto; }.personal-note { min-height: 220px; }.invite-female .male-sessions li:nth-child(odd), .invite-female .male-sessions li:nth-child(even) { transform: none; } }
