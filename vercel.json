@@ -1,0 +1,5 @@
+{
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "sh vercel-build.sh",
+  "outputDirectory": "dist/public"
+}
