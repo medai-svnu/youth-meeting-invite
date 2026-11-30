@@ -42,7 +42,7 @@ async function copyToClipboard(value: string) {
 }
 
 function whatsAppShareUrl(link: InviteLink) {
-  const message = `يا ${link.name} 🍋\nدي دعوتك ليوم «شجرة واتنين ليمون».\nكلام صادق عن الارتباط والاختيار والحدود.\nمهم جدًا تكتب رأيك بصراحة — صوتك يفرق.\n${link.url}`;
+  const message = `يا ${link.name} 🤍\nدي دعوتك ليوم «ثيؤطوكوس» عن السيدة العذراء مريم.\nالأربعاء ٢ ديسمبر الساعة ٧ مساءً.\nمهم جدًا تكتب آية أو فكرة أو طلب صلاة — صوتك يفرق.\n${link.url}`;
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
@@ -98,7 +98,7 @@ export default function Generator() {
     const objectUrl = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = objectUrl;
-    anchor.download = "روابط-شجرة-واتنين-ليمون.txt";
+    anchor.download = "روابط-ثيؤطوكوس.txt";
     anchor.click();
     URL.revokeObjectURL(objectUrl);
     setNotice("تم تنزيل ملف الروابط.");
@@ -112,13 +112,13 @@ export default function Generator() {
       <div className="generator-spark-field" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <header className="generator-header">
         <button className="generator-back" type="button" onClick={() => setLocation("/")}><ChevronRight size={18} /> الدعوة</button>
-        <div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار شجرة واتنين ليمون" /><span>شجرة واتنين ليمون</span></div>
+        <div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار ثيؤطوكوس" /><span>ثيؤطوكوس</span></div>
       </header>
 
       <section className="generator-hero">
         <p><Sparkles size={15} /> LINK LAB / أداة الخدمة</p>
         <h1>حضّر دعوات باسم كل شخص.<br /><b>دفعة واحدة.</b></h1>
-        <span>الرابط يضع الاسم داخل دعوة «شجرة واتنين ليمون» تلقائياً، ويختار قالب الأولاد أو البنات من غير أي تعديل يدوي لاحقاً.</span>
+        <span>الرابط يضع الاسم داخل دعوة «ثيؤطوكوس» تلقائياً، ويختار قالب الأولاد أو البنات من غير أي تعديل يدوي لاحقاً.</span>
       </section>
 
       <section className="generator-shell" aria-label="مولد روابط الدعوات">
@@ -161,6 +161,7 @@ export default function Generator() {
         </aside>
       </section>
       <p className="generator-footnote"><ArrowUpLeft size={14} /> الروابط تظل على نطاق دعوتك الحالي وتفتح صفحة دخول شخصية لكل مدعو.</p>
+      <p className="made-by">made by meky</p>
     </main>
   );
 }

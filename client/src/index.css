@@ -145,3 +145,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--lime); outline-
   .sarhne-action { grid-column: 1 / -1; width: 100%; }
   .sarhne-featured::after { top: 9px; left: 12px; }
 }
+
+/* Project signature: replaces any in-site creator label with the requested credit. */
+.made-by { position: relative; z-index: 2; margin: 16px auto 0; color: rgba(201,208,235,.62); font: 800 10px "Alexandria", sans-serif; letter-spacing: .12em; text-align: center; text-transform: lowercase; }
+.entry-countdown { margin-top: 17px; }
+.theotokos-accent { color: var(--orange); }
