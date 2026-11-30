@@ -42,18 +42,15 @@ export default function Home() {
   return (
     <main className={`entry-shell pulse-shell entry-${profile.gender}`} dir="rtl">
       <div className="entry-art" /><div className="entry-overlay" />
-      <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار ثيؤطوكوس" /><span>ثيؤطوكوس</span></div><div className="header-day"><CalendarDays size={15} /> الأربعاء ٢ ديسمبر ٢٠٢٦</div></header>
+      <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار ثيؤطوكوس" /><span>ثيؤطوكوس</span></div></header>
       <section className="entry-card pulse-entry" aria-labelledby="entry-name">
-        <div className="secret-date">ثيؤطوكوس</div>
-        <div className="entry-name-ritual"><div className="entry-orbit" aria-hidden="true"><i /><i /><i /></div><p className="entry-kicker">{profile.copy.personalInvitation}</p><h1 id="entry-name" className="cinematic-name">{profile.name}</h1></div>
-        <p className="entry-copy">اجتماع ثيؤطوكوس عن السيدة العذراء مريم.</p>
-        <p className="coming-question">{profile.copy.ready}</p>
-        <div className="entry-countdown" aria-label="العداد التنازلي ليوم ثيؤطوكوس"><p><CalendarDays size={14} /> الأربعاء ٢ ديسمبر ٢٠٢٦ · ٧ مساءً</p><div>{[[countdown.days, "يوم"], [countdown.hours, "ساعة"], [countdown.minutes, "دقيقة"], [countdown.seconds, "ثانية"]].map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div></div>
-        <button className={`open-invite pulse-cta ${joined ? "is-joined" : ""}`} type="button" onClick={openInvitation}><DoorOpen size={19} /><span>{joined ? "جاري فتح الدعوة" : profile.copy.openStamp}</span><b>ثيؤطوكوس</b></button>
+                <div className="entry-name-ritual"><p className="entry-kicker">{profile.copy.hook}</p><h1 id="entry-name" className="cinematic-name">{profile.name}</h1></div>
+        <blockquote className="entry-verse">«{THEOTOKOS_SCRIPTURES[3].text}»<small>{THEOTOKOS_SCRIPTURES[3].reference}</small></blockquote>
+        <p className="coming-question">اجتماع ثيؤطوكوس · {profile.copy.ready}</p>
+        <div className="entry-countdown" aria-label="العداد التنازلي ليوم ثيؤطوكوس"><div>{[[countdown.days, "يوم"], [countdown.hours, "ساعة"], [countdown.minutes, "دقيقة"], [countdown.seconds, "ثانية"]].map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div></div>
+        <button className={`open-invite pulse-cta ${joined ? "is-joined" : ""}`} type="button" onClick={openInvitation}><DoorOpen size={19} /><span>{joined ? "جاري فتح الدعوة" : profile.copy.openStamp}</span></button>
       </section>
-      <figure className="entry-icon-panel"><img src={THEOTOKOS_IMAGE} alt="أيقونة قبطية للسيدة العذراء مريم والطفل يسوع" /><figcaption><span>السيدة العذراء مريم</span><b>ثيؤطوكوس</b></figcaption></figure>
-      <section className="scripture-card entry-scripture scripture-list" aria-label="آيات عن السيدة العذراء مريم"><span>آيات من الكتاب المقدس</span>{THEOTOKOS_SCRIPTURES.slice(0, 2).map((scripture) => <blockquote key={scripture.reference}>«{scripture.text}»<small>{scripture.reference}</small></blockquote>)}</section>
-      <p className="made-by">made by meky</p>
+      <figure className="entry-icon-panel"><img src={THEOTOKOS_IMAGE} alt="أيقونة قبطية للسيدة العذراء مريم والطفل يسوع" /></figure>
     </main>
   );
 }
