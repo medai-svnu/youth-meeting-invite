@@ -5,7 +5,7 @@ import { getInviteProfile, THEOTOKOS_SCRIPTURES } from "@/lib/inviteProfile";
 
 const LOGO_URL = "/manus-storage/youth-service-logo_a6060761.jpeg";
 const THEOTOKOS_IMAGE = "/manus-storage/public/theotokos-icon-preview_7b7ded76.png";
-const EVENT_DATE = new Date(2026, 11, 2, 19, 0, 0, 0);
+const EVENT_DATE = new Date(2026, 11, 9, 19, 0, 0, 0);
 
 function getCountdown() {
   const distance = Math.max(0, EVENT_DATE.getTime() - Date.now());
@@ -45,7 +45,7 @@ export default function Home() {
       <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار ثيؤطوكوس" /><span>ثيؤطوكوس</span></div></header>
       <section className="entry-card pulse-entry" aria-labelledby="entry-name">
                 <div className="entry-name-ritual"><p className="entry-kicker">{profile.copy.hook}</p><h1 id="entry-name" className="cinematic-name">{profile.name}</h1></div>
-        <blockquote className="entry-verse">«{THEOTOKOS_SCRIPTURES[3].text}»<small>{THEOTOKOS_SCRIPTURES[3].reference}</small></blockquote>
+        <blockquote className="entry-verse">«{THEOTOKOS_SCRIPTURES[1].text}»<small>{THEOTOKOS_SCRIPTURES[1].reference}</small></blockquote>
         <p className="coming-question">اجتماع ثيؤطوكوس · {profile.copy.ready}</p>
         <div className="entry-countdown" aria-label="العداد التنازلي ليوم ثيؤطوكوس"><div>{[[countdown.days, "يوم"], [countdown.hours, "ساعة"], [countdown.minutes, "دقيقة"], [countdown.seconds, "ثانية"]].map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div></div>
         <button className={`open-invite pulse-cta ${joined ? "is-joined" : ""}`} type="button" onClick={openInvitation}><DoorOpen size={19} /><span>{joined ? "جاري فتح الدعوة" : profile.copy.openStamp}</span></button>
