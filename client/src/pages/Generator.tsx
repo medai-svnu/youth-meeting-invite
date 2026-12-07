@@ -42,7 +42,7 @@ async function copyToClipboard(value: string) {
 }
 
 function whatsAppShareUrl(link: InviteLink) {
-  const message = `يا ${link.name}\nدعوة إلى اجتماع «ثيؤطوكوس».\nالأربعاء ٢ ديسمبر ٢٠٢٦ الساعة ٧ مساءً.\n${link.url}`;
+  const message = `يا ${link.name}\nدعوة إلى اجتماع «ثيؤطوكوس».\nالأربعاء ٩ ديسمبر ٢٠٢٦ الساعة ٧ مساءً.\n${link.url}`;
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
