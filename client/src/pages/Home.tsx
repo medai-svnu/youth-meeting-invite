@@ -37,17 +37,17 @@ export default function Home() {
     window.setTimeout(() => setLocation(`/invite?${params.toString()}`), 520);
   };
 
-  if (loading) return <main className="loading-screen" dir="ltr" aria-live="polite"><div className="loading-orbit"><i /><i /><span><Sparkles size={20} /></span></div><p>THEOTOKOS</p><div className="loading-track"><i style={{ width: `${progress}%` }} /></div><b>{progress}%</b><strong>ثيؤطوكوس</strong></main>;
+  if (loading) return <main className="loading-screen" dir="ltr" aria-live="polite"><div className="loading-orbit"><i /><i /><span><Sparkles size={20} /></span></div><p>LUKE 1:38</p><div className="loading-track"><i style={{ width: `${progress}%` }} /></div><b>{progress}%</b><strong>ليكن لي كقولك</strong></main>;
 
   return (
     <main className={`entry-shell pulse-shell entry-${profile.gender}`} dir="rtl">
       <div className="entry-art" /><div className="entry-overlay" />
-      <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار ثيؤطوكوس" /><span>ثيؤطوكوس</span></div></header>
+      <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار الاجتماع" /><span>ليكن لي كقولك</span></div></header>
       <section className="entry-card pulse-entry" aria-labelledby="entry-name">
                 <div className="entry-name-ritual"><p className="entry-kicker">{profile.copy.hook}</p><h1 id="entry-name" className="cinematic-name">{profile.name}</h1></div>
-        <blockquote className="entry-verse">«{THEOTOKOS_SCRIPTURES[1].text}»<small>{THEOTOKOS_SCRIPTURES[1].reference}</small></blockquote>
-        <p className="coming-question">اجتماع ثيؤطوكوس · {profile.copy.ready}</p>
-        <div className="entry-countdown" aria-label="العداد التنازلي ليوم ثيؤطوكوس"><div>{[[countdown.days, "يوم"], [countdown.hours, "ساعة"], [countdown.minutes, "دقيقة"], [countdown.seconds, "ثانية"]].map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div></div>
+        <blockquote className="entry-verse">«{THEOTOKOS_SCRIPTURES[3].text}»<small>{THEOTOKOS_SCRIPTURES[3].reference}</small></blockquote>
+        <p className="coming-question">اجتماع ليكن لي كقولك · {profile.copy.ready}</p>
+        <div className="entry-countdown" aria-label="العداد التنازلي ليوم الاجتماع"><div>{[[countdown.days, "يوم"], [countdown.hours, "ساعة"], [countdown.minutes, "دقيقة"], [countdown.seconds, "ثانية"]].map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div></div>
         <button className={`open-invite pulse-cta ${joined ? "is-joined" : ""}`} type="button" onClick={openInvitation}><DoorOpen size={19} /><span>{joined ? "جاري فتح الدعوة" : profile.copy.openStamp}</span></button>
       </section>
       <figure className="entry-icon-panel"><img src={THEOTOKOS_IMAGE} alt="أيقونة قبطية للسيدة العذراء مريم والطفل يسوع" /></figure>
