@@ -384,3 +384,18 @@ button:focus-visible, a:focus-visible { outline-color: var(--lime); }
 .theme-rich .calendar-action { color: #4a1220; background: linear-gradient(120deg, #ffd479, #7fe6c8); }
 .theme-rich .hero-text h1, .theme-rich .program-head h2, .theme-rich .action-section h2, .theme-rich .scripture-section h2, .theme-rich .entry-card h1, .theme-rich .cinematic-name, .theme-rich .contemplation-card p { color: #fff6e6; text-shadow: 0 8px 26px rgba(0,0,0,.3); }
 .theme-rich .invite-eyebrow, .theme-rich .section-kicker, .theme-rich .program-head p, .theme-rich .action-section p, .theme-rich .secret-date { color: #ffd479; }
+
+/* ============================================================
+   Two main events: the tasbeeha card carries the same weight
+   and its own colour instead of reading as a secondary card.
+   ============================================================ */
+.christmas-session-first { border: 1px solid rgba(126,199,189,.55); background: linear-gradient(120deg, rgba(16,78,66,.94), rgba(11,46,54,.92)); box-shadow: 0 18px 38px rgba(0,0,0,.3), 0 0 26px rgba(126,199,189,.12); padding: 22px 24px; }
+.christmas-session-first h3 { font-size: 25px; color: #f7e9ce; }
+.christmas-session-first time { color: var(--christmas-gold, #e4bd70); }
+.christmas-session-first::before { border-color: #7ec7bd; box-shadow: 0 0 0 6px rgba(126,199,189,.1), 0 0 18px rgba(126,199,189,.45); }
+@media (max-width: 720px) { .christmas-session-first { padding: 18px 16px; } .christmas-session-first h3 { font-size: 23px; } }
+.theme-warm .christmas-session-first { border-color: rgba(15,143,122,.5); background: linear-gradient(120deg, #eafaf4, #fff6e6); box-shadow: 0 14px 30px rgba(15,143,122,.16); }
+.theme-warm .christmas-session-first h3 { color: #14503c; }
+.theme-warm .christmas-session-first time { color: #0f7a63; }
+.theme-rich .christmas-session-first { border-color: rgba(127,230,200,.6); background: linear-gradient(120deg, #1f7a5c, #0f4a3a); box-shadow: 0 16px 34px rgba(0,0,0,.32); }
+.theme-rich .christmas-session-first h3 { color: #fff6e6; }
