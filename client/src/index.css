@@ -399,3 +399,6 @@ button:focus-visible, a:focus-visible { outline-color: var(--lime); }
 .theme-warm .christmas-session-first time { color: #0f7a63; }
 .theme-rich .christmas-session-first { border-color: rgba(127,230,200,.6); background: linear-gradient(120deg, #1f7a5c, #0f4a3a); box-shadow: 0 16px 34px rgba(0,0,0,.32); }
 .theme-rich .christmas-session-first h3 { color: #fff6e6; }
+
+.loading-screen.theme-warm { color: #4a2b17; background: radial-gradient(circle at 50% -10%, #fff0dc 0, #fff8ee 46%, #fffdf8 100%); }
+.loading-screen.theme-rich { color: #fff6e6; background: radial-gradient(circle at 50% -10%, #a1293a 0, #7a1e2b 46%, #14503c 100%); }
