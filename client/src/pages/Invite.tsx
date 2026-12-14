@@ -1,30 +1,67 @@
 import { CalendarPlus, CheckCircle2, ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
-import { getInviteProfile, THEOTOKOS_SCRIPTURES } from "@/lib/inviteProfile";
+import { getInviteProfile } from "@/lib/inviteProfile";
 
 const LOGO_URL = "/manus-storage/youth-service-logo_a6060761.jpeg";
-const THEOTOKOS_IMAGE = "/manus-storage/public/theotokos-icon-preview_7b7ded76.png";
+const CHRISTMAS_IMAGE = "/manus-storage/public/async-images/G1BdZbCjXNlq4HqHvktXKH/image-1.webp";
+const VENUE = "";
 
-function eventDate() { return new Date(2026, 11, 9, 19, 0, 0, 0); }
-function calendarStamp(date: Date) { const part = (value: number) => String(value).padStart(2, "0"); return `${date.getFullYear()}${part(date.getMonth() + 1)}${part(date.getDate())}T${part(date.getHours())}${part(date.getMinutes())}00`; }
-function calendarLink() { const start = eventDate(); const end = new Date(start.getTime() + 2 * 60 * 60 * 1000); const query = new URLSearchParams({ action: "TEMPLATE", text: "ليكن لي كقولك", dates: `${calendarStamp(start)}/${calendarStamp(end)}`, details: "ليكن لي كقولك — السيدة العذراء مريم" }); return `https://calendar.google.com/calendar/render?${query.toString()}`; }
+function calendarLink() {
+  const ical = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Youth Meeting//AR",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:youth-meeting-20261216@example.com",
+    "DTSTART:20261216T190000",
+    "DTEND:20261216T210000",
+    "SUMMARY:اجتماع الشباب · الأربع — تسبيحة",
+    "DESCRIPTION:باب السما",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:youth-meeting-20261223@example.com",
+    "DTSTART:20261223T190000",
+    "DTEND:20261223T210000",
+    "SUMMARY:اجتماع الشباب · الأربع — حفلة الكريسماس",
+    "DESCRIPTION:إحصاء أيامنا — يوم مميز · فقرات · هدايا",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  return `data:text/calendar;charset=utf-8,${encodeURIComponent(ical)}`;
+}
 
 export default function Invite() {
   const [location, setLocation] = useLocation();
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
   const [attending, setAttending] = useState(false);
+  const [giftsOpen, setGiftsOpen] = useState(false);
   const calendar = useMemo(calendarLink, []);
   const backToEntry = () => setLocation(`/?${params.toString()}`);
   const confirmAttendance = () => setAttending(true);
 
   return (
     <main className={`invite-page pulse-invite invite-${profile.gender}`} dir="rtl">
-      <header className="invite-nav"><button onClick={backToEntry} className="back-link"><ChevronRight size={18} /> رجوع</button><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار الاجتماع" /><span>ليكن لي كقولك</span></div></header>
-      <section className="invite-hero story-screen"><div className="hero-text"><p className="invite-eyebrow">{profile.name}</p><h1>ليكن لي كقولك</h1><p className="hero-question">الأربعاء ٩ ديسمبر ٢٠٢٦ · الساعة ٧ مساءً</p></div><figure className="hero-icon"><img src={THEOTOKOS_IMAGE} alt="أيقونة قبطية للسيدة العذراء مريم والطفل يسوع" /></figure></section>
-      <section className="scripture-section scripture-only" aria-labelledby="scripture-title"><h2 id="scripture-title">السيدة العذراء مريم</h2><div className="scripture-grid">{THEOTOKOS_SCRIPTURES.slice(0, 4).map((scripture) => <blockquote key={scripture.reference}>«{scripture.text}»<small>{scripture.reference}</small></blockquote>)}</div></section>
-      <section className="action-section final-screen story-screen"><div><h2>نشوفك الأربعاء ٩ ديسمبر<br />الساعة ٧ مساءً</h2></div><div className="action-buttons"><a className={`calendar-action primary-join ${attending ? "is-attending" : ""}`} href={calendar} target="_blank" rel="noreferrer" onClick={confirmAttendance}>{attending ? <CheckCircle2 size={19} /> : <CalendarPlus size={19} />}<span>{attending ? "تمت الإضافة إلى التقويم" : profile.copy.attendanceButton}</span></a></div></section>
+      <div className="invite-particles" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+      <div className="christmas-lights" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+      <header className="invite-nav"><button onClick={backToEntry} className="back-link"><ChevronRight size={18} /> رجوع</button><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار اجتماع الشباب" /><span>Christmas Experience · اجتماع الشباب</span></div></header>
+
+      <section className={`invite-hero story-screen christmas-main-hero ${giftsOpen ? "gifts-open" : ""}`}><div className="hero-text"><p className="invite-eyebrow">{profile.name} · دعوة خاصة</p><h1>إحصاء أيامنا</h1><p>فقرات · هدايا ومفاجآت · احتفال وأجواء كريسماس</p><p className="hero-question">الأربع ٢٣ ديسمبر · ٧ مساءً</p></div><figure className="hero-icon christmas-tree-panel"><img src={CHRISTMAS_IMAGE} alt="شجرة كريسماس مضاءة" /><figcaption><span>إحصاء أيامنا</span><small>٢٣ ديسمبر</small></figcaption></figure><div className="personal-note neon-note"><span>الحدث الرئيسي</span><strong>«إِحْصَاءَ أَيَّامِنَا هَكَذَا عَلِّمْنَا فَنُؤْتَى قَلْبَ حِكْمَةٍ»</strong><small>مزمور ٩٠: ١٢</small></div><div className="christmas-gifts" aria-label="زينة تفاعلية"><button type="button" aria-label="فتح الهدية الأولى" onClick={() => setGiftsOpen((value) => !value)}><i /></button><button type="button" aria-label="فتح الهدية الثانية" onClick={() => setGiftsOpen((value) => !value)}><i /></button></div></section>
+
+      <section className="scripture-section scripture-only opening-scripture" aria-labelledby="opening-scripture-title"><div className="section-kicker">آية</div><h2 id="opening-scripture-title">لا تخافوا!</h2><div className="scripture-grid scripture-single"><blockquote>«لا تخافوا! فها أنا أبشركم بفرح عظيم يكون لجميع الشعب» — <small>لوقا ٢: ١٠</small></blockquote></div></section>
+
+      <section className="program-section christmas-program" aria-labelledby="dates-title"><div className="program-head"><p>ليلتان · احتفال واحد</p><h2 id="dates-title">الحدث الرئيسي أولًا<br />ثم تسبيحة باب السما</h2></div><div className="christmas-sessions">
+        <article className="christmas-session christmas-session-second christmas-main-event"><time>الأربع ٢٣ ديسمبر<br />٧ مساءً</time><div><h3>حفلة الكريسماس</h3><p>إحصاء أيامنا</p><blockquote>«إِحْصَاءَ أَيَّامِنَا هَكَذَا عَلِّمْنَا فَنُؤْتَى قَلْبَ حِكْمَةٍ» — <small>مزمور ٩٠: ١٢</small></blockquote><p className="session-details">يوم مميز.. فقرات وهدايا واحتفال يجمعنا</p></div></article>
+        <article className="christmas-session christmas-session-first christmas-secondary-event"><time>الأربع ١٦ ديسمبر<br />٧ مساءً</time><div><h3>تسبيحة</h3><p>باب السما</p></div></article>
+      </div></section>
+
+      <section className="contemplation-card" aria-label="تأمل"><p>الميلاد مش ذكرى بنفتكرها، هو فرح بنستقبله كل سنة من جديد.</p></section>
+
+      <section className="scripture-section scripture-only closing-scripture" aria-labelledby="closing-scripture-title"><div className="section-kicker">آية</div><h2 id="closing-scripture-title">المجد لله</h2><div className="scripture-grid scripture-single"><blockquote>«المجد لله في الأعالي، وعلى الأرض السلام، وبالناس المسرة» — <small>لوقا ٢: ١٤</small></blockquote></div></section>
+
+      <section className="action-section final-screen story-screen"><div><p>اجتماع الشباب · الأربع</p><h2>نشوفك الأربع</h2><span>الأربع ١٦ ديسمبر · ٧ مساءً<br />الأربع ٢٣ ديسمبر · ٧ مساءً</span><span className="venue-line">{VENUE}</span></div><div className="action-buttons"><a className={`calendar-action primary-join ${attending ? "is-attending" : ""}`} href={calendar} download="اجتماع-الشباب.ics" onClick={confirmAttendance}>{attending ? <CheckCircle2 size={19} /> : <CalendarPlus size={19} />}<span>{attending ? "تمت الإضافة إلى التقويم" : profile.copy.attendanceButton}</span></a></div></section>
     </main>
   );
 }
