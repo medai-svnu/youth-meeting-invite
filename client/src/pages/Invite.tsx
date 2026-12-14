@@ -7,39 +7,48 @@ const LOGO_URL = "/manus-storage/youth-service-logo_a6060761.jpeg";
 const CHRISTMAS_IMAGE = "/manus-storage/public/async-images/G1BdZbCjXNlq4HqHvktXKH/image-1.webp";
 const VENUE = "";
 
-function calendarLink() {
+const PARTY_EVENT = [
+  "BEGIN:VEVENT",
+  "UID:youth-meeting-20261223@example.com",
+  "DTSTART:20261223T190000",
+  "DTEND:20261223T210000",
+  "SUMMARY:اجتماع الشباب · الأربع — حفلة الكريسماس",
+  "DESCRIPTION:إحصاء أيامنا — يوم مميز · فقرات · هدايا",
+  "END:VEVENT",
+];
+
+const TASBEEHA_EVENT = [
+  "BEGIN:VEVENT",
+  "UID:youth-meeting-20261216@example.com",
+  "DTSTART:20261216T190000",
+  "DTEND:20261216T210000",
+  "SUMMARY:اجتماع الشباب · الأربع — تسبيحة",
+  "DESCRIPTION:باب السما",
+  "END:VEVENT",
+];
+
+function calendarLink(partyOnly: boolean) {
   const ical = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Youth Meeting//AR",
     "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:youth-meeting-20261216@example.com",
-    "DTSTART:20261216T190000",
-    "DTEND:20261216T210000",
-    "SUMMARY:اجتماع الشباب · الأربع — تسبيحة",
-    "DESCRIPTION:باب السما",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
-    "UID:youth-meeting-20261223@example.com",
-    "DTSTART:20261223T190000",
-    "DTEND:20261223T210000",
-    "SUMMARY:اجتماع الشباب · الأربع — حفلة الكريسماس",
-    "DESCRIPTION:إحصاء أيامنا — يوم مميز · فقرات · هدايا",
-    "END:VEVENT",
+    ...(partyOnly ? PARTY_EVENT : [...TASBEEHA_EVENT, ...PARTY_EVENT]),
     "END:VCALENDAR",
   ].join("\r\n");
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(ical)}`;
 }
 
-export default function Invite() {
+type InviteProps = { partyOnly?: boolean };
+
+export default function Invite({ partyOnly = false }: InviteProps) {
   const [location, setLocation] = useLocation();
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
   const [attending, setAttending] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
-  const calendar = useMemo(calendarLink, []);
-  const backToEntry = () => setLocation(`/?${params.toString()}`);
+  const calendar = useMemo(() => calendarLink(partyOnly), [partyOnly]);
+  const backToEntry = () => setLocation(`${partyOnly ? "/party" : "/"}?${params.toString()}`);
   const confirmAttendance = () => setAttending(true);
 
   return (
@@ -52,16 +61,20 @@ export default function Invite() {
 
       <section className="scripture-section scripture-only opening-scripture" aria-labelledby="opening-scripture-title"><div className="section-kicker">آية</div><h2 id="opening-scripture-title">لا تخافوا!</h2><div className="scripture-grid scripture-single"><blockquote>«لا تخافوا! فها أنا أبشركم بفرح عظيم يكون لجميع الشعب» — <small>لوقا ٢: ١٠</small></blockquote></div></section>
 
-      <section className="program-section christmas-program" aria-labelledby="dates-title"><div className="program-head"><p>ليلتان · احتفال واحد</p><h2 id="dates-title">الحدث الرئيسي أولًا<br />ثم تسبيحة باب السما</h2></div><div className="christmas-sessions">
+      <section className="program-section christmas-program" aria-labelledby="dates-title"><div className="program-head"><p>{partyOnly ? "الحدث الرئيسي" : "ليلتان · احتفال واحد"}</p><h2 id="dates-title">{partyOnly ? "حفلة الكريسماس" : <>تسبيحة باب السما أولًا<br />ثم الحدث الرئيسي</>}</h2></div><div className="christmas-sessions">
+        {!partyOnly && (<article className="christmas-session christmas-session-first christmas-secondary-event"><time>الأربع ١٦ ديسمبر<br />٧ مساءً</time><div><h3>تسبيحة</h3><p>باب السما</p></div></article>)}
         <article className="christmas-session christmas-session-second christmas-main-event"><time>الأربع ٢٣ ديسمبر<br />٧ مساءً</time><div><h3>حفلة الكريسماس</h3><p>إحصاء أيامنا</p><blockquote>«إِحْصَاءَ أَيَّامِنَا هَكَذَا عَلِّمْنَا فَنُؤْتَى قَلْبَ حِكْمَةٍ» — <small>مزمور ٩٠: ١٢</small></blockquote><p className="session-details">يوم مميز.. فقرات وهدايا واحتفال يجمعنا</p></div></article>
-        <article className="christmas-session christmas-session-first christmas-secondary-event"><time>الأربع ١٦ ديسمبر<br />٧ مساءً</time><div><h3>تسبيحة</h3><p>باب السما</p></div></article>
       </div></section>
 
       <section className="contemplation-card" aria-label="تأمل"><p>الميلاد مش ذكرى بنفتكرها، هو فرح بنستقبله كل سنة من جديد.</p></section>
 
       <section className="scripture-section scripture-only closing-scripture" aria-labelledby="closing-scripture-title"><div className="section-kicker">آية</div><h2 id="closing-scripture-title">المجد لله</h2><div className="scripture-grid scripture-single"><blockquote>«المجد لله في الأعالي، وعلى الأرض السلام، وبالناس المسرة» — <small>لوقا ٢: ١٤</small></blockquote></div></section>
 
-      <section className="action-section final-screen story-screen"><div><p>اجتماع الشباب · الأربع</p><h2>نشوفك الأربع</h2><span>الأربع ١٦ ديسمبر · ٧ مساءً<br />الأربع ٢٣ ديسمبر · ٧ مساءً</span><span className="venue-line">{VENUE}</span></div><div className="action-buttons"><a className={`calendar-action primary-join ${attending ? "is-attending" : ""}`} href={calendar} download="اجتماع-الشباب.ics" onClick={confirmAttendance}>{attending ? <CheckCircle2 size={19} /> : <CalendarPlus size={19} />}<span>{attending ? "تمت الإضافة إلى التقويم" : profile.copy.attendanceButton}</span></a></div></section>
+      <section className="action-section final-screen story-screen"><div><p>اجتماع الشباب · الأربع</p><h2>نشوفك الأربع</h2><span>{partyOnly ? "الأربع ٢٣ ديسمبر · ٧ مساءً" : <>الأربع ١٦ ديسمبر · ٧ مساءً<br />الأربع ٢٣ ديسمبر · ٧ مساءً</>}</span><span className="venue-line">{VENUE}</span></div><div className="action-buttons"><a className={`calendar-action primary-join ${attending ? "is-attending" : ""}`} href={calendar} download="اجتماع-الشباب.ics" onClick={confirmAttendance}>{attending ? <CheckCircle2 size={19} /> : <CalendarPlus size={19} />}<span>{attending ? "تمت الإضافة إلى التقويم" : profile.copy.attendanceButton}</span></a></div></section>
     </main>
   );
+}
+
+export function PartyInvite() {
+  return <Invite partyOnly />;
 }
