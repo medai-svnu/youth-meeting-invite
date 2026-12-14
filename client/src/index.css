@@ -242,13 +242,82 @@ button:focus-visible, a:focus-visible { outline-color: var(--lime); }
 @media (max-width: 900px) { .entry-shell { grid-template-columns: 1fr; }.entry-shell .entry-card { grid-column: 1; }.entry-icon-panel { grid-column: 1; width: min(44vw, 220px); margin: 0 auto 4px; }.invite-hero { grid-template-columns: 1fr 210px; }.hero-text { grid-column: 1 / -1; }.hero-icon { grid-column: 1; grid-row: 2; }.personal-note { grid-column: 2; grid-row: 2; } }
 @media (max-width: 600px) { .entry-shell { padding: 18px 18px 25px; }.entry-card { text-align: center; }.entry-name-ritual { min-height: 194px; place-items: center; }.entry-card h1 { font-size: clamp(55px, 17vw, 76px); }.entry-icon-panel { width: min(52vw, 205px); }.invite-hero { grid-template-columns: 1fr; margin-top: 32px; }.hero-text, .hero-icon, .personal-note { grid-column: auto; grid-row: auto; }.hero-icon { width: min(55vw, 230px); margin-inline: auto; }.personal-note { min-height: 220px; }.invite-female .male-sessions li:nth-child(odd), .invite-female .male-sessions li:nth-child(even) { transform: none; } }
 
-/* Simplified layout */
-.entry-shell { grid-template-rows: auto 1fr; }
-.entry-name-ritual { min-height: 0; margin-bottom: 8px; }
-.entry-kicker { font-size: 18px; margin: 0 0 6px; }
-.entry-verse { margin: 12px 0 14px; padding: 0 14px 0 0; border-right: 2px solid var(--lime); color: var(--mist); font: 400 17px/1.9 "Amiri", serif; max-width: 520px; }
-.entry-verse small { display: block; color: var(--lime); font: 600 12px "Cairo", sans-serif; margin-top: 2px; }
-.scripture-only { margin-top: 28px; }
-.invite-hero { min-height: 0; margin: 28px auto 32px; }
-.action-section { min-height: 0; }
-.hero-icon { max-width: 250px; margin-inline: auto; }
+/* Christmas week: same multi-screen Pulse structure, only the new programme and verses. */
+.christmas-program { margin-top: 24px; }
+.christmas-sessions { position: relative; display: grid; gap: 13px; }
+.christmas-session { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; padding: 18px 20px; border: 1px solid rgba(215,180,106,.22); border-radius: 15px; background: rgba(8,14,18,.28); }
+.christmas-session::before { position: absolute; top: 23px; right: -7px; width: 13px; height: 13px; border: 2px solid var(--lime); border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 5px rgba(215,180,106,.08); content: ""; }
+.christmas-session time { color: var(--lime); font: 800 14px/1.8 "Cairo", sans-serif; }
+.christmas-session h3 { margin: 0; color: var(--paper); font: 700 24px/1.45 "Amiri", serif; }
+.christmas-session p { margin: 4px 0 0; color: var(--mist); font-size: 13px; }
+.christmas-session blockquote { max-width: 650px; margin: 15px 0 0; color: var(--paper); font: 400 18px/1.95 "Amiri", serif; }
+.christmas-session blockquote small { display: inline-block; margin-right: 7px; color: var(--lime); font: 800 10px "Cairo", sans-serif; }
+.christmas-session .session-details { margin-top: 12px; color: var(--orange); font-weight: 700; }
+.christmas-session-second { border-color: rgba(196,123,145,.34); background: linear-gradient(120deg, rgba(41,27,37,.52), rgba(15,28,30,.45)); }
+.christmas-session-second::before { border-color: var(--pink); }
+.scripture-single { grid-template-columns: minmax(0, 1fr); max-width: 770px; margin-inline: auto; }
+.scripture-single blockquote { font-size: 18px; }
+.contemplation-card { max-width: 930px; margin: 22px auto; padding: 29px clamp(22px, 5vw, 60px); border: 1px solid rgba(215,180,106,.32); border-radius: 36px 10px 36px 10px; background: linear-gradient(120deg, rgba(32,48,47,.76), rgba(31,25,39,.76)); box-shadow: inset 0 1px rgba(255,255,255,.06), 0 20px 45px rgba(0,0,0,.2); text-align: center; }
+.contemplation-card p { margin: 0; color: var(--paper); font: 400 clamp(22px, 3vw, 34px)/1.8 "Amiri", serif; }
+.venue-line:empty { display: none; }
+.venue-line:not(:empty) { display: block; margin-top: 12px; color: var(--blue); }
+@media (max-width: 720px) { .christmas-session { grid-template-columns: 1fr; gap: 7px; padding: 17px 16px; }.christmas-session::before { top: 17px; right: -7px; }.christmas-session time { font-size: 12px; }.christmas-session h3 { font-size: 23px; }.christmas-session blockquote { font-size: 17px; }.scripture-single blockquote { font-size: 16px; }.contemplation-card { padding: 24px 19px; border-radius: 28px 9px 28px 9px; }.contemplation-card p { font-size: 23px; } }
+
+/* Christmas direction: warm cinematic lights layered over the approved multi-screen structure. */
+:root { --christmas-green: #0b1a18; --christmas-red: #8f3941; --christmas-gold: #e4bd70; --christmas-cream: #f7e9ce; }
+.christmas-entry .entry-art { background: radial-gradient(circle at 72% 22%, rgba(228,189,112,.18), transparent 19%), radial-gradient(circle at 12% 88%, rgba(143,57,65,.23), transparent 27%), linear-gradient(128deg, #07110f 6%, #12302b 55%, #10191a); }
+.christmas-entry.entry-female .entry-art { background: radial-gradient(circle at 72% 22%, rgba(228,189,112,.18), transparent 19%), radial-gradient(circle at 12% 88%, rgba(181,74,88,.24), transparent 27%), linear-gradient(128deg, #160d12 6%, #35202a 55%, #171116); }
+.christmas-entry .entry-art::before { border-color: rgba(228,189,112,.28); }.christmas-entry .entry-art::after { border-color: rgba(143,57,65,.35); }
+.christmas-entry .open-invite, .christmas-entry .entry-icon-panel { border-color: rgba(228,189,112,.76); }.christmas-entry .open-invite { background: radial-gradient(circle at 34% 29%, #fff8e7 0 3%, transparent 4%), linear-gradient(145deg, #e6c67d, #af754e 66%, #7c3f3e); }
+.christmas-entry .entry-countdown { border-color: rgba(228,189,112,.43); background: rgba(12,29,25,.76); }.christmas-entry .entry-countdown b, .christmas-entry .secret-date { color: var(--christmas-gold); }
+.christmas-entry .entry-icon-panel, .invite-page .christmas-tree-panel { overflow: hidden; background: #12231f; }
+.christmas-tree-panel img { filter: saturate(.9) contrast(1.05); }
+.invite-page { background: radial-gradient(circle at 83% 5%, rgba(228,189,112,.16), transparent 21%), radial-gradient(circle at 8% 83%, rgba(143,57,65,.17), transparent 27%), linear-gradient(128deg, #081210, #15302b 52%, #11191a); }
+.invite-female { background: radial-gradient(circle at 83% 5%, rgba(228,189,112,.17), transparent 21%), radial-gradient(circle at 8% 83%, rgba(181,74,88,.2), transparent 27%), linear-gradient(128deg, #170d12, #38212b 52%, #171116); }
+.invite-page .christmas-tree-panel { border-color: rgba(228,189,112,.72); box-shadow: 0 28px 65px rgba(0,0,0,.34), 0 0 0 5px rgba(228,189,112,.05); }
+.christmas-lights { position: absolute; z-index: 0; inset: 0; pointer-events: none; overflow: hidden; }
+.christmas-lights i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--christmas-gold); box-shadow: 0 0 14px 4px rgba(228,189,112,.65); animation: christmas-twinkle 2.8s ease-in-out infinite; }
+.christmas-lights i:nth-child(1) { top: 10%; right: 16%; }.christmas-lights i:nth-child(2) { top: 24%; right: 39%; animation-delay: -.9s; background: #df7470; box-shadow: 0 0 14px 4px rgba(223,116,112,.46); }.christmas-lights i:nth-child(3) { top: 50%; left: 9%; animation-delay: -1.7s; }.christmas-lights i:nth-child(4) { top: 72%; left: 34%; animation-delay: -.45s; background: #f2e7bf; box-shadow: 0 0 14px 4px rgba(242,231,191,.5); }.christmas-lights i:nth-child(5) { bottom: 11%; right: 22%; animation-delay: -2.1s; background: #df7470; box-shadow: 0 0 14px 4px rgba(223,116,112,.46); }
+.invite-particles i { background: rgba(247,233,206,.85); box-shadow: 0 0 11px rgba(247,233,206,.55); }
+.christmas-program { background: linear-gradient(135deg, rgba(28,57,48,.94), rgba(43,25,31,.9)); border-color: rgba(228,189,112,.35); }
+.christmas-session-first { border-color: rgba(228,189,112,.35); background: rgba(17,40,33,.4); }.christmas-session-second { border-color: rgba(181,74,88,.45); background: linear-gradient(120deg, rgba(57,24,30,.66), rgba(20,43,36,.5)); }
+.christmas-session .session-details { color: var(--christmas-gold); }.contemplation-card { border-color: rgba(228,189,112,.4); background: linear-gradient(120deg, rgba(35,61,49,.86), rgba(60,27,35,.78)); }
+@keyframes christmas-twinkle { 0%, 100% { opacity: .42; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .christmas-lights i { animation: none; } }
+
+/* Christmas Cinematic Luxury — 23 December is the hero event. */
+:root { --lux-emerald: #071a16; --lux-emerald-2: #123c31; --lux-burgundy: #6f2734; --lux-champagne: #efd08a; --lux-cream: #fff1d2; }
+.christmas-entry .entry-art { background: radial-gradient(circle at 72% 20%, rgba(239,208,138,.22), transparent 18%), radial-gradient(circle at 12% 88%, rgba(111,39,52,.3), transparent 30%), linear-gradient(135deg, var(--lux-emerald), #102c25 55%, #160f16); }
+.christmas-entry.entry-female .entry-art { background: radial-gradient(circle at 72% 20%, rgba(239,208,138,.2), transparent 18%), radial-gradient(circle at 12% 88%, rgba(153,57,78,.34), transparent 30%), linear-gradient(135deg, #170c13, #30202a 55%, #110d12); }
+.christmas-entry .secret-date { color: var(--lux-champagne); font-family: "Amiri", serif; font-size: clamp(25px, 4vw, 40px); text-shadow: 0 0 24px rgba(239,208,138,.2); }
+.christmas-entry .entry-kicker { color: #e6b86d; }
+.christmas-hero-date { color: var(--lux-cream) !important; font-size: clamp(23px, 3vw, 34px) !important; text-shadow: 0 0 24px rgba(239,208,138,.25); }
+.christmas-hero-subtitle { margin: -4px 0 12px; color: #d7b98a; font-size: 12px; letter-spacing: .04em; }
+.christmas-entry .entry-countdown { border-color: rgba(239,208,138,.46); background: linear-gradient(120deg, rgba(8,35,27,.9), rgba(67,25,34,.7)); }
+.christmas-entry .entry-countdown b { color: var(--lux-champagne); }
+.christmas-entry .open-invite { background: radial-gradient(circle at 34% 29%, #fff8e7 0 3%, transparent 4%), linear-gradient(145deg, #e7c980, #a65a4b 66%, #6f2734); }
+.christmas-entry .entry-icon-panel, .invite-page .christmas-tree-panel { border-color: rgba(239,208,138,.78); background: linear-gradient(145deg, #0d2a22, #311720); box-shadow: 0 28px 70px rgba(0,0,0,.42), 0 0 0 5px rgba(239,208,138,.06), 0 0 34px rgba(111,39,52,.15); }
+.christmas-entry .entry-icon-panel { animation: treeFloat 6s ease-in-out infinite; }
+.invite-page .christmas-main-hero { position: relative; min-height: 78vh; margin-top: 28px; padding: clamp(24px, 5vw, 62px) clamp(18px, 4vw, 46px); border: 1px solid rgba(239,208,138,.28); border-radius: 38px 10px 38px 10px; background: radial-gradient(circle at 70% 8%, rgba(239,208,138,.15), transparent 24%), linear-gradient(135deg, rgba(7,31,25,.9), rgba(58,20,30,.82)); box-shadow: inset 0 1px rgba(255,255,255,.08), 0 28px 72px rgba(0,0,0,.3); overflow: hidden; }
+.invite-page .christmas-main-hero::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(239,208,138,.16); border-radius: 30px 7px 30px 7px; pointer-events: none; }
+.christmas-main-hero .hero-text, .christmas-main-hero .hero-icon, .christmas-main-hero .personal-note { position: relative; z-index: 2; }
+.christmas-main-hero .hero-text h1 { color: var(--lux-cream); font-size: clamp(50px, 7vw, 94px); text-shadow: 0 9px 32px rgba(0,0,0,.3), 0 0 26px rgba(239,208,138,.16); }
+.christmas-main-hero .hero-text > p:last-of-type { color: var(--lux-champagne); font-size: 18px; }
+.christmas-main-hero .hero-question { color: var(--lux-cream) !important; font-size: clamp(22px, 3vw, 31px) !important; }
+.christmas-main-hero .personal-note { border-color: rgba(239,208,138,.4); background: linear-gradient(145deg, rgba(11,48,37,.9), rgba(76,28,38,.78)); }
+.christmas-main-hero .personal-note span { color: var(--lux-champagne); }
+.christmas-main-hero .personal-note small { color: #d69a8d; }
+.christmas-main-hero .hero-icon { transform: rotate(-2deg) scale(1.08); animation: treeFloat 6s ease-in-out -1.4s infinite; }
+.christmas-gifts { position: absolute; z-index: 3; right: 5%; bottom: 4%; display: flex; align-items: end; gap: 11px; }
+.christmas-gifts button { position: relative; width: 54px; height: 47px; border: 1px solid rgba(239,208,138,.64); border-radius: 4px; background: linear-gradient(135deg, #9b4350, #571e2c); box-shadow: 0 11px 24px rgba(0,0,0,.3); transition: transform .35s var(--ease), filter .35s ease; }
+.christmas-gifts button:nth-child(2) { width: 42px; height: 37px; background: linear-gradient(135deg, #d1aa5d, #836033); }
+.christmas-gifts button::before { content: ""; position: absolute; inset: 0 43%; background: rgba(239,208,138,.75); }
+.christmas-gifts button::after { content: ""; position: absolute; top: -8px; left: 50%; width: 22px; height: 12px; border: 2px solid rgba(239,208,138,.8); border-bottom: 0; border-radius: 50% 50% 0 0; transform: translateX(-50%); }
+.christmas-gifts button:active, .christmas-main-hero.gifts-open .christmas-gifts button { transform: translateY(-11px) rotate(-4deg) scale(1.05); filter: brightness(1.2); }
+.christmas-main-event { order: -1; border: 1px solid rgba(239,208,138,.76); background: linear-gradient(120deg, rgba(94,31,43,.94), rgba(11,53,40,.92)); box-shadow: 0 18px 38px rgba(0,0,0,.28), 0 0 26px rgba(239,208,138,.1); }
+.christmas-main-event::before { border-color: var(--lux-champagne); background: var(--lux-burgundy); box-shadow: 0 0 0 6px rgba(239,208,138,.1), 0 0 20px rgba(239,208,138,.38); }
+.christmas-main-event h3 { color: var(--lux-cream); font-size: 28px; }
+.christmas-secondary-event { opacity: .9; border-color: rgba(126,199,189,.3); background: rgba(9,35,29,.52); }
+@keyframes treeFloat { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+@media (max-width: 720px) { .christmas-hero-subtitle { font-size: 11px; }.invite-page .christmas-main-hero { min-height: 0; margin-top: 24px; padding: 25px 14px 72px; border-radius: 29px 8px 29px 8px; }.christmas-main-hero .hero-text h1 { font-size: clamp(44px, 14vw, 66px); }.christmas-main-hero .hero-text > p:last-of-type { font-size: 14px; }.christmas-main-hero .hero-question { font-size: 22px !important; }.christmas-main-hero .hero-icon { transform: rotate(-2deg); }.christmas-gifts { right: 10%; bottom: 18px; }.christmas-main-event h3 { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .christmas-entry .entry-icon-panel, .christmas-main-hero .hero-icon { animation: none; } }
