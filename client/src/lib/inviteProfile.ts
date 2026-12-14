@@ -6,7 +6,6 @@ export type InviteGender = "female" | "male" | "neutral";
 
 type InvitationCopy = {
   personalInvitation: string;
-  hook: string;
   ready: string;
   openStamp: string;
   openingHeadline: (name: string) => string;
@@ -52,23 +51,22 @@ const makeCopy = (gender: InviteGender): InvitationCopy => {
   const neutral = gender === "neutral";
   const address = neutral ? "مدعو/ة" : female ? "مدعوة" : "مدعو";
   return {
-    personalInvitation: `دعوة ${address} إلى اجتماع «ليكن لي كقولك»`,
-    hook: "مكانك معانا يوم الأربعاء",
-    ready: "الأربعاء ٩ ديسمبر ٢٠٢٦ · الساعة ٧ مساءً",
+    personalInvitation: `دعوة ${address} إلى اجتماع الشباب`,
+    ready: "الأربع ١٦ ديسمبر · ٧ مساءً",
     openStamp: female ? "افتحي الدعوة" : "افتح الدعوة",
-    openingHeadline: (name) => `دعوة ${name} إلى اجتماع «ليكن لي كقولك»`,
-    openingBody: "اجتماع «ليكن لي كقولك» عن السيدة العذراء مريم.",
-    noteLabel: "موعد الاجتماع",
-    personalNote: "الأربعاء ٩ ديسمبر ٢٠٢٦ · الساعة ٧ مساءً",
-    programHeadline: "آيات عن السيدة العذراء مريم",
+    openingHeadline: (name) => `دعوة ${name} إلى اجتماع الشباب`,
+    openingBody: "مكانك معانا الأربع ده",
+    noteLabel: "موعدا الاجتماع",
+    personalNote: "الأربع ١٦ ديسمبر · ٧ مساءً — الأربع ٢٣ ديسمبر · ٧ مساءً",
+    programHeadline: "الأربع",
     reactionHint: "",
-    shareText: `دعوة ${namePlaceholder(gender)} إلى اجتماع «ليكن لي كقولك» يوم الأربعاء ٩ ديسمبر ٢٠٢٦ الساعة ٧ مساءً.`,
+    shareText: `دعوة ${namePlaceholder(gender)} إلى اجتماع الشباب يوم الأربعاء ١٦ و٢٣ ديسمبر الساعة ٧ مساءً.`,
     shareButton: "مشاركة الدعوة",
     copiedLink: "تم نسخ الرابط.",
-    finalWait: "الساعة ٧ مساءً",
-    finalLead: "ليكن لي كقولك",
-    finalStrong: "الأربعاء ٩ ديسمبر ٢٠٢٦",
-    attendanceButton: female ? "أكدي الحضور وأضيفي إلى التقويم" : "أكد الحضور وأضف إلى التقويم",
+    finalWait: "٧ مساءً",
+    finalLead: "نشوفك الأربع",
+    finalStrong: "الأربع ١٦ و٢٣ ديسمبر",
+    attendanceButton: female ? "أكدي الحضور وأضيفي الموعدين إلى التقويم" : neutral ? "أكد/ي الحضور وأضف/ي الموعدين إلى التقويم" : "أكد الحضور وأضف الموعدين إلى التقويم",
     arrival: "تمت الإضافة إلى التقويم",
     celebration: "تم",
     secretTitle: "",
