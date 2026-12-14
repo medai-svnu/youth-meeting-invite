@@ -39,20 +39,28 @@ function calendarLink(partyOnly: boolean) {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(ical)}`;
 }
 
-type InviteProps = { partyOnly?: boolean };
+function basePath(path: string) {
+  if (path.startsWith("/warm")) return "/warm";
+  if (path.startsWith("/rich")) return "/rich";
+  if (path.startsWith("/party")) return "/party";
+  return "";
+}
 
-export default function Invite({ partyOnly = false }: InviteProps) {
+export default function Invite() {
   const [location, setLocation] = useLocation();
+  const base = basePath(location);
+  const partyOnly = base === "/party";
+  const theme = base === "/warm" ? "theme-warm" : base === "/rich" ? "theme-rich" : "";
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
   const [attending, setAttending] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
   const calendar = useMemo(() => calendarLink(partyOnly), [partyOnly]);
-  const backToEntry = () => setLocation(`${partyOnly ? "/party" : "/"}?${params.toString()}`);
+  const backToEntry = () => setLocation(`${base}?${params.toString()}`);
   const confirmAttendance = () => setAttending(true);
 
   return (
-    <main className={`invite-page pulse-invite invite-${profile.gender}`} dir="rtl">
+    <main className={`invite-page pulse-invite invite-${profile.gender} ${theme}`} dir="rtl">
       <div className="invite-particles" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <div className="christmas-lights" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <header className="invite-nav"><button onClick={backToEntry} className="back-link"><ChevronRight size={18} /> رجوع</button><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار اجتماع الشباب" /><span>Christmas Experience · اجتماع الشباب</span></div></header>
@@ -73,8 +81,4 @@ export default function Invite({ partyOnly = false }: InviteProps) {
       <section className="action-section final-screen story-screen"><div><p>اجتماع الشباب · الأربع</p><h2>نشوفك الأربع</h2><span>{partyOnly ? "الأربع ٢٣ ديسمبر · ٧ مساءً" : <>الأربع ١٦ ديسمبر · ٧ مساءً<br />الأربع ٢٣ ديسمبر · ٧ مساءً</>}</span><span className="venue-line">{VENUE}</span></div><div className="action-buttons"><a className={`calendar-action primary-join ${attending ? "is-attending" : ""}`} href={calendar} download="اجتماع-الشباب.ics" onClick={confirmAttendance}>{attending ? <CheckCircle2 size={19} /> : <CalendarPlus size={19} />}<span>{attending ? "تمت الإضافة إلى التقويم" : partyOnly ? profile.copy.attendanceButtonSingle : profile.copy.attendanceButton}</span></a></div></section>
     </main>
   );
-}
-
-export function PartyInvite() {
-  return <Invite partyOnly />;
 }
