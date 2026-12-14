@@ -8,7 +8,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import Invite, { PartyInvite } from "./pages/Invite";
+import Invite from "./pages/Invite";
 import Generator from "./pages/Generator";
 
 function Router() {
@@ -17,7 +17,11 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/invite" component={Invite} />
       <Route path="/party" component={Home} />
-      <Route path="/party/invite" component={PartyInvite} />
+      <Route path="/party/invite" component={Invite} />
+      <Route path="/warm" component={Home} />
+      <Route path="/warm/invite" component={Invite} />
+      <Route path="/rich" component={Home} />
+      <Route path="/rich/invite" component={Invite} />
       <Route path="/generator" component={Generator} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
