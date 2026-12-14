@@ -21,6 +21,7 @@ type InvitationCopy = {
   finalLead: string;
   finalStrong: string;
   attendanceButton: string;
+  attendanceButtonSingle: string;
   arrival: string;
   celebration: string;
   secretTitle: string;
@@ -67,6 +68,7 @@ const makeCopy = (gender: InviteGender): InvitationCopy => {
     finalLead: "نشوفك الأربع",
     finalStrong: "الأربع ١٦ و٢٣ ديسمبر",
     attendanceButton: female ? "أكدي الحضور وأضيفي الموعدين إلى التقويم" : neutral ? "أكد/ي الحضور وأضف/ي الموعدين إلى التقويم" : "أكد الحضور وأضف الموعدين إلى التقويم",
+    attendanceButtonSingle: female ? "أكدي الحضور وأضيفي الموعد إلى التقويم" : neutral ? "أكد/ي الحضور وأضف/ي الموعد إلى التقويم" : "أكد الحضور وأضف الموعد إلى التقويم",
     arrival: "تمت الإضافة إلى التقويم",
     celebration: "تم",
     secretTitle: "",
