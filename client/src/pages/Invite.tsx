@@ -69,7 +69,7 @@ export default function Invite() {
 
       <section className="scripture-section scripture-only opening-scripture" aria-labelledby="opening-scripture-title"><div className="section-kicker">آية</div><h2 id="opening-scripture-title">لا تخافوا!</h2><div className="scripture-grid scripture-single"><blockquote>«لا تخافوا! فها أنا أبشركم بفرح عظيم يكون لجميع الشعب» — <small>لوقا ٢: ١٠</small></blockquote></div></section>
 
-      <section className="program-section christmas-program" aria-labelledby="dates-title"><div className="program-head"><p>{partyOnly ? "الحدث الرئيسي" : "ليلتان · احتفال واحد"}</p><h2 id="dates-title">{partyOnly ? "حفلة الكريسماس" : <>تسبحة باب السما أولًا<br />ثم الحدث الرئيسي</>}</h2></div><div className="christmas-sessions">
+      <section className="program-section christmas-program" aria-labelledby="dates-title"><div className="program-head"><p>{partyOnly ? "الحدث الرئيسي" : "ليلتان · حدثان رئيسيان"}</p><h2 id="dates-title">{partyOnly ? "حفلة الكريسماس" : <>تسبحة باب السما<br />ثم حفلة الكريسماس</>}</h2></div><div className="christmas-sessions">
         {!partyOnly && (<article className="christmas-session christmas-session-first christmas-secondary-event"><time>الأربع ١٦ ديسمبر<br />٧ مساءً</time><div><h3>تسبحة</h3><p>باب السما</p></div></article>)}
         <article className="christmas-session christmas-session-second christmas-main-event"><time>الأربع ٢٣ ديسمبر<br />٧ مساءً</time><div><h3>حفلة الكريسماس</h3><p>إحصاء أيامنا</p><blockquote>«إِحْصَاءَ أَيَّامِنَا هَكَذَا عَلِّمْنَا فَنُؤْتَى قَلْبَ حِكْمَةٍ» — <small>مزمور ٩٠: ١٢</small></blockquote><p className="session-details">يوم مميز.. فقرات وهدايا واحتفال يجمعنا</p></div></article>
       </div></section>
