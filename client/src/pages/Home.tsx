@@ -12,7 +12,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [joined, setJoined] = useState(false);
   const base = location.startsWith("/warm") ? "/warm" : location.startsWith("/rich") ? "/rich" : location.startsWith("/party") ? "/party" : "";
-  const theme = base === "/warm" ? "theme-warm" : base === "/rich" ? "theme-rich" : "";
+  const theme = base === "/warm" ? "theme-warm" : "theme-rich";
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
 
