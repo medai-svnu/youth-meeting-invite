@@ -11,6 +11,7 @@ export default function Home() {
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
   const [joined, setJoined] = useState(false);
+  const partyMode = location.startsWith("/party");
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
 
@@ -29,7 +30,7 @@ export default function Home() {
   const openInvitation = () => {
     if (joined) return;
     setJoined(true);
-    window.setTimeout(() => setLocation(`/invite?${params.toString()}`), 520);
+    window.setTimeout(() => setLocation(`${partyMode ? "/party/invite" : "/invite"}?${params.toString()}`), 520);
   };
 
   if (loading) {
