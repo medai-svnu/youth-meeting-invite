@@ -50,7 +50,7 @@ export default function Invite() {
   const [location, setLocation] = useLocation();
   const base = basePath(location);
   const partyOnly = base === "/party";
-  const theme = base === "/warm" ? "theme-warm" : base === "/rich" ? "theme-rich" : "";
+  const theme = base === "/warm" ? "theme-warm" : "theme-rich";
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
   const [attending, setAttending] = useState(false);
