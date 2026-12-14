@@ -11,7 +11,8 @@ export default function Home() {
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
   const [joined, setJoined] = useState(false);
-  const partyMode = location.startsWith("/party");
+  const base = location.startsWith("/warm") ? "/warm" : location.startsWith("/rich") ? "/rich" : location.startsWith("/party") ? "/party" : "";
+  const theme = base === "/warm" ? "theme-warm" : base === "/rich" ? "theme-rich" : "";
   const params = useMemo(() => new URLSearchParams(window.location.search), [location]);
   const profile = useMemo(() => getInviteProfile(window.location.search), [location]);
 
@@ -30,15 +31,15 @@ export default function Home() {
   const openInvitation = () => {
     if (joined) return;
     setJoined(true);
-    window.setTimeout(() => setLocation(`${partyMode ? "/party/invite" : "/invite"}?${params.toString()}`), 520);
+    window.setTimeout(() => setLocation(`${base}/invite?${params.toString()}`), 520);
   };
 
   if (loading) {
-    return <main className="loading-screen" dir="rtl" aria-live="polite"><div className="loading-orbit"><i /><i /><span><Sparkles size={20} /></span></div><p>اجتماع الشباب</p><div className="loading-track"><i style={{ width: `${progress}%` }} /></div><b>{progress}%</b><strong>الأربع</strong></main>;
+    return <main className={`loading-screen ${theme}`} dir="rtl" aria-live="polite"><div className="loading-orbit"><i /><i /><span><Sparkles size={20} /></span></div><p>اجتماع الشباب</p><div className="loading-track"><i style={{ width: `${progress}%` }} /></div><b>{progress}%</b><strong>الأربع</strong></main>;
   }
 
   return (
-    <main className={`entry-shell pulse-shell entry-${profile.gender} christmas-entry`} dir="rtl">
+    <main className={`entry-shell pulse-shell entry-${profile.gender} christmas-entry ${theme}`} dir="rtl">
       <div className="entry-art" /><div className="entry-overlay" />
       <div className="christmas-lights" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <header className="site-header"><div className="brand-lockup"><img src={LOGO_URL} className="brand-logo" alt="شعار اجتماع الشباب" /><span>Christmas Experience · اجتماع الشباب</span></div><div className="header-day"><CalendarDays size={15} /> ٢٣ ديسمبر ٢٠٢٦ · ٧ مساءً</div></header>
