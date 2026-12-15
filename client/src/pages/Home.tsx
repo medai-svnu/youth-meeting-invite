@@ -47,6 +47,7 @@ export default function Home() {
         <div className="secret-date">إحصاء أيامنا</div>
         <div className="entry-name-ritual"><div className="entry-orbit" aria-hidden="true"><i /><i /><i /></div><p className="entry-kicker">دعوة خاصة إلى ليلة الكريسماس</p><h1 id="entry-name" className="cinematic-name">{profile.name}</h1></div>
         <p className="coming-question christmas-hero-date">الأربع ٢٣ ديسمبر · ٧ مساءً</p>
+        {base !== "/party" && (<p className="entry-tasbeeha-date"><span>تسبحة باب السما</span><b>الأربع ١٦ ديسمبر · ٧ مساءً</b></p>)}
         <p className="christmas-hero-subtitle">فقرات · هدايا ومفاجآت · احتفال وأجواء كريسماس</p>
         <button className={`open-invite pulse-cta ${joined ? "is-joined" : ""}`} type="button" onClick={openInvitation}><DoorOpen size={19} /><span>{joined ? "جاري فتح الدعوة" : profile.copy.openStamp}</span><b>الأربع</b></button>
       </section>
