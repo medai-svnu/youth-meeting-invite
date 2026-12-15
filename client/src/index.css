@@ -402,3 +402,12 @@ button:focus-visible, a:focus-visible { outline-color: var(--lime); }
 
 .loading-screen.theme-warm { color: #4a2b17; background: radial-gradient(circle at 50% -10%, #fff0dc 0, #fff8ee 46%, #fffdf8 100%); }
 .loading-screen.theme-rich { color: #fff6e6; background: radial-gradient(circle at 50% -10%, #a1293a 0, #7a1e2b 46%, #14503c 100%); }
+
+/* the tasbeeha date carries its own weight on the entry screen */
+.entry-tasbeeha-date { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; max-width: 430px; margin: 2px auto 14px; padding: 12px 18px; border: 1px solid rgba(127,230,200,.5); border-radius: 16px; background: linear-gradient(120deg, rgba(31,122,92,.72), rgba(15,74,58,.74)); box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+.entry-tasbeeha-date span { color: #7fe6c8; font: 800 11px "Cairo", sans-serif; letter-spacing: .05em; }
+.entry-tasbeeha-date b { color: #fff6e6; font: 800 17px "Cairo", sans-serif; letter-spacing: .02em; }
+@media (max-width: 720px) { .entry-tasbeeha-date { margin: 0 auto 12px; padding: 10px 14px; gap: 7px; } .entry-tasbeeha-date b { font-size: 15px; } }
+.theme-warm .entry-tasbeeha-date { border-color: rgba(15,143,122,.45); background: linear-gradient(120deg, #eafaf4, #fff6e6); box-shadow: 0 10px 24px rgba(15,143,122,.14); }
+.theme-warm .entry-tasbeeha-date span { color: #0f7a63; }
+.theme-warm .entry-tasbeeha-date b { color: #14503c; }
